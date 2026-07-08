@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Alimenticio · Julio 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2a1c; --ink-soft:#4a5a45; --bg:#f6f7f2; --card:#ffffff;
+  --green:#2f6b3c; --green-soft:#e4efe2; --water:#2f6f9e; --water-soft:#e3eef6;
+  --warn:#b3411f; --warn-soft:#fbe9e2; --gold:#8a6d1f; --gold-soft:#f6efd8;
+  --line:#e2e5db; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:76px}
+h1,h2,h3,.tab{font-family:'Outfit',system-ui,sans-serif}
+header{background:var(--green);color:#fff;padding:22px 18px 18px}
+header .kicker{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+header h1{font-size:1.45rem;font-weight:800;line-height:1.15;margin-top:4px}
+header p{font-size:.82rem;opacity:.9;margin-top:6px;max-width:34rem}
+.metas{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.meta{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;font-size:.75rem;font-weight:600}
+main{max-width:680px;margin:0 auto;padding:16px}
+section{display:none}
+section.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){section.active{animation:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.card h3{font-size:1.02rem;font-weight:700;margin-bottom:2px}
+.card .hora{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green)}
+.card ul{list-style:none;margin-top:10px}
+.card li{padding:6px 0 6px 22px;position:relative;font-size:.9rem;border-top:1px dashed var(--line)}
+.card li:first-child{border-top:none}
+.card li::before{content:"";position:absolute;left:4px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+li.agua::before{background:var(--water)}
+li.supl::before{background:var(--gold)}
+li.no::before{background:var(--warn)}
+.pill{display:inline-block;font-size:.68rem;font-weight:700;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.pill.ok{background:var(--green-soft);color:var(--green)}
+.pill.agua{background:var(--water-soft);color:var(--water)}
+.pill.no{background:var(--warn-soft);color:var(--warn)}
+.pill.gold{background:var(--gold-soft);color:var(--gold)}
+.aviso{background:var(--warn-soft);border:1px solid #f0cdbf;border-radius:10px;padding:10px 12px;font-size:.84rem;color:#7c2f14;margin-top:10px}
+.aviso strong{font-weight:700}
+.nota{background:var(--green-soft);border-radius:10px;padding:10px 12px;font-size:.84rem;color:#22492b;margin-top:10px}
+/* Timeline (Mi día) */
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.evento{position:relative;margin-bottom:12px}
+.evento::before{content:"";position:absolute;left:-23px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--green);border:3px solid var(--bg)}
+.evento.agua::before{background:var(--water)}
+.evento .card{margin-bottom:0}
+.opcion{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.opcion .tag{font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.opcion p{font-size:.88rem;margin-top:4px}
+details{margin-top:10px;border:1px solid var(--line);border-radius:10px;background:#fbfcf9}
+details summary{cursor:pointer;padding:10px 12px;font-weight:600;font-size:.88rem;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details summary::after{content:"+";font-weight:700;color:var(--green)}
+details[open] summary::after{content:"–"}
+details .inner{padding:0 12px 12px;font-size:.86rem}
+details .inner ul{list-style:none}
+details .inner li{padding:5px 0 5px 18px;position:relative;border-top:1px dashed var(--line);font-size:.85rem}
+details .inner li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--green)}
+details.rojo .inner li::before{background:var(--warn)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+/* Nav */
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
+.tab{background:none;border:none;font-size:.62rem;font-weight:700;color:var(--ink-soft);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 5px;border-radius:10px;cursor:pointer}
+.tab .ico{font-size:1.1rem;line-height:1}
+.tab.active{color:var(--green);background:var(--green-soft)}
+.tab:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+h2.seccion{font-size:1.2rem;font-weight:800;margin:6px 0 12px}
+h2.seccion small{display:block;font-family:'Inter';font-size:.8rem;font-weight:400;color:var(--ink-soft);margin-top:2px}
+footer{max-width:680px;margin:8px auto 0;padding:0 16px;font-size:.72rem;color:var(--ink-soft)}
+/* Lista de compras */
+.chk{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px dashed var(--line);font-size:.9rem;cursor:pointer}
+.chk:first-of-type{border-top:none}
+.chk input{width:19px;height:19px;accent-color:var(--green);margin-top:2px;flex-shrink:0}
+.chk input:checked ~ span{text-decoration:line-through;color:var(--ink-soft)}
+.chk small{display:block;color:var(--ink-soft);font-size:.76rem;font-style:italic}
+.chk .pill{margin-left:4px}
+.compras-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.compras-head button{background:var(--green-soft);color:var(--green);border:none;border-radius:999px;font-size:.72rem;font-weight:700;padding:5px 12px;cursor:pointer;font-family:'Outfit'}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Régimen individualizado · Julio 2026</div>
+  <h1>Tu plan de alimentación, ordenado</h1>
+  <p>Objetivo: mejorar hígado graso e hipertrigliceridemia con alimentación alta en fibra, proteína magra y baja en almidones y azúcares simples.</p>
+  <div class="metas">
+    <span class="meta">💧 3.8 L de agua/día</span>
+    <span class="meta">🏃 Ejercicio 5–6 v/sem · 45–60 min</span>
+    <span class="meta">😴 8 h de sueño</span>
+    <span class="meta">🥚 Máx. 1 yema/día</span>
+    <span class="meta" style="background:rgba(180,60,30,.35);border-color:rgba(255,200,180,.5)">🚫 Sin mariscos ni carne roja (act. 3/jul)</span>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════ MI DÍA ══════════ -->
+<section id="dia" class="active">
+  <h2 class="seccion">Mi día completo <small>Horarios y qué toca en cada momento. El detalle de cada comida está en la pestaña «Comidas».</small></h2>
+  <div class="timeline">
+
+    <div class="evento agua"><div class="card">
+      <div class="hora" style="color:var(--water)">Al despertar</div>
+      <h3>Agua en ayunas</h3>
+      <ul><li class="agua">1 a 2 vasos de AGUA apenas te despiertes.</li></ul>
+    </div></div>
+
+    <div class="evento"><div class="card">
+      <div class="hora">7:00 am · solo días de ejercicio</div>
+      <h3>Pre-entreno</h3>
+      <ul>
+        <li class="agua">1 vaso de agua con 2 cdtas de chía (mover bien).</li>
+        <li>1 reb. pan “Very Thin” con 2–3 reb. jamón turkey breast o atún “light”.</li>
+        <li class="agua">Durante el ejercicio: 750–1000 ml de agua.</li>
+      </ul>
+    </div></div>
+
+    <div class="evento"><div class="card">
+      <div class="hora">8:30 am</div>
+      <h3>Desayuno <span class="pill ok">2 opciones</span></h3>
+      <ul>
+        <li>Opción A si hiciste ejercicio · Opción B si no (ver «Comidas»).</li>
+        <li class="agua">Cerrar con 1 vaso de agua + 1 tab. Vitamina C efervescente.</li>
+        <li class="supl">Omega Fish Oil Triple Strength: 1 softgel con el desayuno.</li>
+      </ul>
+    </div></div>
+
+    <div class="evento agua"><div class="card">
+      <div class="hora" style="color:var(--water)">10:30 – 11:00 am</div>
+      <h3>Media mañana</h3>
+      <ul>
+        <li class="agua">750 ml de agua (3 vasos) — usa un tomatodo para contabilizar. Agua o infusiones sin endulzar.</li>
+        <li>1 manzana <em>o</em> 1 vaso (160 ml) de yogurt SKYR alto en proteína.</li>
+        <li>+ 1 puño cerrado (~10 piezas) de frutos secos sin pasas: nueces, avellanas, almendras, pecanas.</li>
+        <li class="no">Evitar: maní y cashews, panes o tortillas, líquidos dulces.</li>
+      </ul>
+    </div></div>
+
+    <div class="evento"><div class="card">
+      <div class="hora">1:00 pm</div>
+      <h3>Almuerzo <span class="pill ok">Ensalada + proteína + 1 carb</span></h3>
+      <ul>
+        <li>Arma tu plato con la fórmula de 3 componentes (ver «Comidas»).</li>
+        <li class="agua">Cerrar con 1 vaso de agua o 1 Tz de infusión.</li>
+        <li>Opcional: 1 pudín de vainilla alto en proteína, sin azúcar.</li>
+      </ul>
+    </div></div>
+
+    <div class="evento agua"><div class="card">
+      <div class="hora" style="color:var(--water)">4:00 pm</div>
+      <h3>Tarde</h3>
+      <ul>
+        <li class="agua">Hidrátate: llegar a 750 ml en la tarde.</li>
+        <li>Si hay apetito: 1 vaso yogurt SKYR Low Fat (17–20 g proteína) <em>o</em> Fage Total 0% + ½ scoop whey de chocolate y canela.</li>
+      </ul>
+    </div></div>
+
+    <div class="evento"><div class="card">
+      <div class="hora">8:00 pm · 2 h antes de acostarte</div>
+      <h3>Cena <span class="pill ok">3 ideas base</span></h3>
+      <ul>
+        <li>Burritos, bowl u omelette — siempre con vegetales (ver «Comidas»).</li>
+        <li class="no">Sin estos carbs en la cena: fruta, papa, choclo, camote, arroces.</li>
+        <li class="agua">Cerrar con infusión Sweet Dreams o Bedtime de Yogi.</li>
+        <li class="supl">Magnesium Bisglycinate: 2 cápsulas con la infusión, después de cenar.</li>
+      </ul>
+    </div></div>
+
+  </div>
+  <div class="nota">💧 <strong>Meta del día:</strong> 10 a 12 vasos de agua (3.8 L), incluyendo infusiones sin endulzar. 😴 Procura 8 horas de sueño continuo.</div>
+</section>
+
+<!-- ══════════ COMIDAS ══════════ -->
+<section id="comidas">
+  <h2 class="seccion">Fichas por comida <small>Cada ficha reúne opciones, cantidades y lo que debes evitar en esa comida.</small></h2>
+
+  <div class="card">
+    <div class="hora">8:30 am</div>
+    <h3>Desayuno</h3>
+    <div class="opcion">
+      <span class="tag">Opción A · Después del ejercicio</span>
+      <p>2 reb. pan wholewheat “Very Thin” con pollo y hummus: 2–3 Cdas de hummus + 1 Tz (o más) de pollo deshilachado.</p>
+    </div>
+    <div class="opcion">
+      <span class="tag">Opción B · Días sin ejercicio a.m.</span>
+      <p>2 tortillas EGG LIFE con 1½ Tz de pollo deshilachado mezclado con 4 Cdas de mayonesa de yogurt <em>o</em> solo yogurt griego sazonado con ajo, mostaza, sal y limón + chopped mix lettuce y zanahoria rallada + 1 chorrito de salsa Sriracha (marca Tabasco).</p>
+    </div>
+    <ul>
+      <li class="agua">Terminar con 1 vaso de agua + 1 tab. Vitamina C efervescente.</li>
+      <li>Ambas opciones incluyen fibra (lechugas, veggies): ayuda contra el hígado graso y da saciedad. Varía los sabores para no cansarte.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="hora">1:00 pm</div>
+    <h3>Almuerzo: fórmula de 3 componentes</h3>
+
+    <div class="opcion">
+      <span class="tag">1 · Ensalada — 1 bol o 3 Tz</span>
+      <p>Vegetales crudos, <strong>mínimo 4 colores</strong>: spring mix o chopped salad, zanahoria rallada, pepino, germinados, champiñones en láminas, apio picadito, tomates cherry en mitades.</p>
+      <p style="margin-top:6px"><strong>Puedes añadir:</strong> 1 Cda de almendras en slices <em>o</em> mix de semillas (girasol, pumpkin, sésamo) <em>o</em> 2 Cdas de cottage cheese “low fat”.</p>
+      <p style="margin-top:6px"><strong>Aliño (2 Cdas):</strong> aceite de oliva extra virgen, sal, pimienta, ajo en polvo, vinagre de manzana, “everything bagel”.</p>
+      <div class="aviso"><strong>Evitar con la ensalada:</strong> palta, croutons, wantanes fritos, pollo frito, aderezos dulces, kétchup, mayonesas, salsas envasadas, honey mustard, reduced balsamic vinegar.</div>
+    </div>
+
+    <div class="opcion">
+      <span class="tag">2 · Proteína — varíala durante la semana</span>
+      <ul>
+        <li><strong>180 g pavo o pollo (pechuga):</strong> ½ filete de pechuga o 3 reb. de pavo horneado (Publix o WF).</li>
+        <li><strong>180 g pescado blanco</strong> (tilapia, lenguado, corvina): 2–3 v/semana. No en lonchera.</li>
+        <li><strong>160 g pescado oscuro:</strong> salmón o atún, o 2 latas de tuna light.</li>
+      </ul>
+      <div class="aviso"><strong>Actualización 3/jul:</strong> la carne de res y los mariscos quedaron fuera del plan por los nuevos resultados de laboratorio. El pescado sí continúa.</div>
+      <p style="margin-top:6px"><strong>Preparaciones:</strong> sancochado, air fryer, crockpot con vegetales, parrilla, plancha, ceviche, salteado con vegetales, al horno. Toda proteína sin grasa visible, sin piel y sin salsas.</p>
+    </div>
+
+    <div class="opcion">
+      <span class="tag">3 · Carbohidrato — escoge una opción</span>
+      <ul>
+        <li>¾ Tz de lentejas baby cocidas, <em>o</em></li>
+        <li>¾ Tz de quinua tricolor graneada, <em>o</em></li>
+        <li>5–6 papitas cocktail sancochadas, sin pelar y cortadas en mitades.</li>
+      </ul>
+      <div class="aviso"><strong>Evitar:</strong> pasta o tallarines, arroz blanco, pan blanco y otros panes, purés.</div>
+    </div>
+
+    <ul>
+      <li class="agua">Terminar con 1 vaso de agua o 1 Tz de infusión fría o caliente.</li>
+      <li>Opcional: 1 pudín de vainilla alto en proteína, sin azúcar.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="hora">8:00 pm · 2 h antes de dormir</div>
+    <h3>Cena: 3 ideas base</h3>
+    <div class="aviso" style="margin-top:8px"><strong>No consumir en la cena:</strong> fruta, papa, choclo, camote, arroces. <strong>No consumir palta</strong> (por el momento). Siempre incluye vegetales, en cualquier presentación.</div>
+
+    <div class="opcion">
+      <span class="tag">A · Burritos</span>
+      <p>2–3 tortillas EGG LIFE rellenas con: chopped salad o mix greens + zanahoria rallada, y la proteína que elijas: 1–2 latas de atún “al agua” · chicken tenders sazonados al air fryer · 1½ Tz pollo deshilachado · 1 Tz pollo saltado con vegetales.</p>
+      <p style="margin-top:6px"><strong>Para sazonar:</strong> yogurt griego sazonado (igual que el desayuno) o 3 Cdas de hummus de garbanzo.</p>
+    </div>
+
+    <div class="opcion">
+      <span class="tag">B · Bowl</span>
+      <ul>
+        <li><strong>Base:</strong> chopped salad, romaine lettuce, brócoli…</li>
+        <li><strong>Proteína:</strong> 1 a 1½ Tz de cualquiera que tengas en casa, en buena cantidad.</li>
+        <li><strong>Carb:</strong> ½ Tz de black beans o lentejas baby (cocidas en casa o ½ lata “bajas en sodio”).</li>
+        <li><strong>Toppings:</strong> ajonjolí tostado o semillas, 2 Cdas de feta o cottage cheese, Sriracha, 2 Cdas de pesto o vinagreta cilantro/lime, o aceite de oliva EV + vinagre de manzana o blanco + ajo en polvo + sal/pimienta.</li>
+      </ul>
+    </div>
+
+    <div class="opcion">
+      <span class="tag">C · Omelette — 4 claras / 1 yema</span>
+      <ul>
+        <li>Brócoli cocido y picado, champiñones y tomate picados. <em>Primero dora los vegetales en sartén antiadherente con aceite en spray; luego agrega los huevos.</em></li>
+        <li>Jamón turkey breast, baby spinach, champiñones y tomate.</li>
+      </ul>
+    </div>
+
+    <ul>
+      <li class="agua">Terminar con infusión Sweet Dreams o Bedtime de Yogi.</li>
+      <li class="supl">Magnesium Bisglycinate: 2 cápsulas con la infusión.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════ DESPENSA ══════════ -->
+<section id="despensa">
+  <h2 class="seccion">Despensa y prep semanal <small>Tener esto listo en casa es lo que hace el plan fácil de cumplir cuando cocinas solo.</small></h2>
+
+  <div class="card">
+    <h3>🍗 Proteínas de reserva</h3>
+    <ul>
+      <li>Chicken tenders al air fryer u horno (receta adjunta al plan).</li>
+      <li>Pechuga de pollo sancochada y deshilachada, o a la plancha, air fryer o crockpot.</li>
+      <li>Atún en lata “al agua” → sazonar con aceite de oliva extra virgen.</li>
+      <li>Salmón o atún crudo (raw).</li>
+      <li>Salmón al horno o air fryer → sazonar antes con aceite de oliva, sal, pimienta, paprika dulce, hierbas provenzales y limón.</li>
+      <li>Pollo (pechuga) saltado con brócoli, tomate y cebolla → lleva culantro, chorrito de vinagre, aceite de oliva, “everything bagel”, sal/pimienta y ají (opcional).</li>
+      <li>Huevos, o cajas de claras envasadas en Tetrapak.</li>
+      <li>Huevos cocidos → sancochar y guardar cocidos en la refri.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🥦 Vegetales de reserva</h3>
+    <ul>
+      <li>Chopped mix salad, mix greens, romaine lettuce, espinaca baby.</li>
+      <li>Tomate simple o cherry, champiñones cortados, zanahoria rallada.</li>
+      <li>Brócoli cocido y espárragos.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🫘 Carbs para la cena</h3>
+    <ul>
+      <li>Tortilla grande: máx. 50 cal por tortilla.</li>
+      <li>Black beans, lentejas, garbanzos o arvejitas envasados “bajos en sodio”.</li>
+      <li>Baby lentils caseras: remojar la noche anterior, descartar el agua, cocinar en olla con agua nueva + ajo en polvo, salsa marinara o tomate picado, orégano, sal y pimienta.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>💊 Suplementos</h3>
+    <ul>
+      <li class="supl"><strong>Vitamina D3 + K2, 5000 UI</strong> (Nature's Bounty) — nuevo, indicación del 3/jul. Confirma con Mónica el horario de toma.</li>
+      <li class="supl"><strong>Omega Fish Oil Triple Strength</strong> (GNC o Nature's Bounty): 1 softgel con el desayuno.</li>
+      <li class="supl"><strong>Vitamina C efervescente:</strong> 1 tab después del desayuno, con 1 vaso de agua.</li>
+      <li class="supl"><strong>Magnesium Bisglycinate:</strong> 2 cápsulas con la infusión Bedtime o Sweet Dreams, después de cenar.</li>
+    </ul>
+  </div>
+
+  <div class="nota">💡 <strong>Tip de organización:</strong> dedica un momento de la semana a dejar listos 2–3 proteínas, los vegetales lavados/cortados y una tanda de lentejas. Así cada comida se arma en minutos.</div>
+</section>
+
+<!-- ══════════ EVITAR ══════════ -->
+<section id="evitar">
+  <h2 class="seccion">Lista única de «evitar» <small>Todo lo prohibido del plan, consolidado en un solo lugar. Elevan triglicéridos, causan inflamación y favorecen el hígado graso.</small></h2>
+
+  <div class="card">
+    <h3 style="color:var(--warn)">🚫 Siempre</h3>
+    <details class="rojo" open><summary>Almidones y panes</summary><div class="inner"><ul>
+      <li>Pan y arroces (cualquier preparación), pasta o tallarines en exceso, purés.</li>
+      <li>Galletas, bagels, muffins, pan blanco.</li>
+    </ul></div></details>
+    <details class="rojo"><summary>Bebidas</summary><div class="inner"><ul>
+      <li>Alcohol.</li>
+      <li>Jugos de fruta (aunque digan “naturales”, “sin azúcar” o “diet”) y jugos de caja. Prefiere la fruta picada o entera.</li>
+      <li>Gaseosas (incluidas las diet) y bebidas rehidratantes (Gatorade, Powerade…).</li>
+      <li>Líquidos dulces en general; reemplaza el azúcar por stevia o nada.</li>
+    </ul></div></details>
+    <details class="rojo"><summary>Lácteos enteros y grasas</summary><div class="inner"><ul>
+      <li>Yogures enteros, quesos amarillos, maduros y cremosos.</li>
+      <li>Mantequilla y margarina.</li>
+    </ul></div></details>
+    <details class="rojo"><summary>Carnes grasas y embutidos</summary><div class="inner"><ul>
+      <li>Tocino, picaña, entraña, bife de chorizo, baby beef, alitas, chorizos, morcilla, hígado, corazón, pato, patés.</li>
+    </ul></div></details>
+    <details class="rojo"><summary>Ultraprocesados y dulces</summary><div class="inner"><ul>
+      <li>Cereal bars (aunque digan “low carb” o “low sugar”), chocolates de leche, Nutella y afines.</li>
+      <li>Frituras, rebozados y empanizados; papas fritas, pollo broaster, nuggets comerciales.</li>
+      <li>Helados de crema, muffins, donuts, caramelos y golosinas; Doritos, papitas Lays…</li>
+      <li>Salsas de ensalada envasadas (altas en sodio y HFCS), kétchup, mayonesas, salsas con crema de leche, salsa de carne enlatada y comidas “listas para calentar”.</li>
+    </ul></div></details>
+    <details class="rojo"><summary>Frutos secos</summary><div class="inner"><ul>
+      <li>Maní y cashews (los demás sí: nueces, avellanas, almendras, pecanas — sin pasas).</li>
+    </ul></div></details>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--gold)">⏸️ Por el momento</h3>
+    <ul><li class="no">Palta (aguacate) — suspendida por ahora en todas las comidas.</li></ul>
+  </div>
+
+  <div class="card">
+    <h3 style="color:var(--warn)">🦐 Actualización 3/jul: mariscos y carne roja</h3>
+    <ul>
+      <li class="no"><strong>Todos los mariscos fuera del plan:</strong> langostinos, conchitas, calamar, pulpo, camarones, cangrejo, langosta, erizo, mussels.</li>
+      <li class="no"><strong>Carne roja fuera del plan</strong> (res: lomo fino, molida, etc.).</li>
+      <li>El <strong>pescado sí continúa:</strong> tilapia, lenguado, corvina, salmón, atún.</li>
+    </ul>
+    <div class="nota">Esta indicación de Mónica (3/jul, tras los nuevos laboratorios) reemplaza lo que dice el documento original sobre mariscos “libres” y carne 1 vez/semana.</div>
+  </div>
+
+  <div class="card">
+    <h3>🌙 Solo en la cena</h3>
+    <ul><li class="no">Fruta, papa, choclo, camote y arroces no se consumen en la cena.</li></ul>
+  </div>
+</section>
+
+<!-- ══════════ COMPRAS ══════════ -->
+<section id="compras">
+  <div class="compras-head">
+    <h2 class="seccion" style="margin-bottom:0">Lista de compras</h2>
+    <button id="reset-compras" type="button">Desmarcar todo</button>
+  </div>
+  <p style="font-size:.8rem;color:var(--ink-soft);margin:4px 0 12px">Con las marcas recomendadas por Mónica. Los ítems con <span class="pill gold">❓ por confirmar</span> tienen pregunta pendiente. Las marcas se borran al cerrar la página.</p>
+
+  <div class="card">
+    <h3>🍗 Proteínas</h3>
+    <label class="chk"><input type="checkbox"><span>Pechuga de pollo (filetes)<small>almuerzo, saltado, pollo deshilachado</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Filetitos de pollo sasami / chicken breast fillets boneless<small>bandeja de tenders — receta chicken tenders</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Pavo horneado en rebanadas (Whole Foods) <span class="pill gold">❓</span><small>opción de proteína del almuerzo — confirmar si es el preparado del deli</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Jamón turkey breast en rebanadas <span class="pill gold">❓</span><small>pre-entreno y omelette — ¿bajo en sodio o normal?</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Tilapia, lenguado o corvina<small>pescado blanco, 2–3 v/semana</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Salmón fresco (o atún fresco)<small>pescado oscuro, 160 g por porción</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Atún en lata “al agua” / tuna light<small>desayuno y burritos; tener varias latas</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Huevos<small>máx. 1 yema/día; sancochar algunos como reserva en la refri</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Claras de huevo en Tetrapak<small>omelettes 4 claras/1 yema</small></span></label>
+  </div>
+
+  <div class="card">
+    <h3>🥛 Lácteos y refrigerados</h3>
+    <label class="chk"><input type="checkbox"><span>Yogurt SKYR natural 0% (~160 ml) <span class="pill gold">❓</span><small>media mañana — Siggi's plain propuesto, por confirmar</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Fage Total 0% Milkfat<small>snack de la tarde, con whey y canela</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Yogurt griego descremado — Trader Joe's Greek Nonfat Plain<small>aliño de yogurt / “mayonesa” del desayuno</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Oikos PRO vainilla (20 g proteína, 0 azúcar añadida)<small>opción dulce post-almuerzo o tarde</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Cottage cheese low fat — 365 Organic Lowfat<small>ensalada y bowls, 2 Cdas</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Queso feta<small>topping de bowls, 2 Cdas</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Hummus de garbanzo <span class="pill gold">❓</span><small>desayuno A y burritos — marca por confirmar</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Tortillas Egglife “original egg white wraps” (6 un.)<small>desayuno B y burritos — 25 cal, 5 g proteína</small></span></label>
+  </div>
+
+  <div class="card">
+    <h3>🥦 Verduras y frutas</h3>
+    <label class="chk"><input type="checkbox"><span>Spring mix / chopped salad y mix greens<small>base diaria de ensaladas</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Romaine lettuce y espinaca baby</span></label>
+    <label class="chk"><input type="checkbox"><span>Zanahoria (para rallar)</span></label>
+    <label class="chk"><input type="checkbox"><span>Pepino, apio y germinados</span></label>
+    <label class="chk"><input type="checkbox"><span>Champiñones frescos<small>ensalada, saltado y omelettes</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Tomates cherry y tomate regular</span></label>
+    <label class="chk"><input type="checkbox"><span>Brócoli y espárragos</span></label>
+    <label class="chk"><input type="checkbox"><span>Cebolla blanca y pimiento morrón<small>saltado de pollo Nro. 2</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Limones (varios)<small>marinados y aliños</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Culantro fresco y ajo fresco</span></label>
+    <label class="chk"><input type="checkbox"><span>Manzanas <span class="pill gold">❓</span><small>media mañana — ¿se puede variar la fruta?</small></span></label>
+  </div>
+
+  <div class="card">
+    <h3>🫘 Carbohidratos permitidos</h3>
+    <label class="chk"><input type="checkbox"><span>Pan Pepperidge Farm “Very Thin” 100% Whole Wheat<small>40 cal/reb. — pre-entreno y desayuno A</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Lentejas baby secas<small>remojar la noche anterior; receta casera</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Lentejas / black beans / garbanzos / arvejitas en lata “bajos en sodio”</span></label>
+    <label class="chk"><input type="checkbox"><span>Quinua tricolor<small>¾ Tz graneada, opción del almuerzo</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Papitas cocktail<small>5–6 sancochadas, sin pelar</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Tortilla grande (máx. 50 cal) <span class="pill gold">❓</span><small>carb de la cena — marca por confirmar (“ver foto” pendiente)</small></span></label>
+  </div>
+
+  <div class="card">
+    <h3>🥜 Frutos secos y semillas</h3>
+    <label class="chk"><input type="checkbox"><span>Nueces, avellanas, almendras y pecanas (sin pasas)<small>NO maní ni cashews</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Almendras en slices<small>para la ensalada</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Mix de semillas: girasol, pumpkin y sésamo/ajonjolí<small>comprar tostado</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Chía<small>agua pre-entreno</small></span></label>
+  </div>
+
+  <div class="card">
+    <h3>🧂 Despensa y condimentos</h3>
+    <label class="chk"><input type="checkbox"><span>Aceite de oliva extra virgen y aceite spray PAM de oliva</span></label>
+    <label class="chk"><input type="checkbox"><span>Vinagre de manzana, blanco y tinto</span></label>
+    <label class="chk"><input type="checkbox"><span>Mostaza Dijon (mejor Ancienne) y mostaza amarilla</span></label>
+    <label class="chk"><input type="checkbox"><span>Sillau (salsa de soya) y salsa inglesa Perrins</span></label>
+    <label class="chk"><input type="checkbox"><span>Sriracha (marca Tabasco) y salsa marinara</span></label>
+    <label class="chk"><input type="checkbox"><span>Pesto o vinagreta cilantro/lime <span class="pill gold">❓</span><small>toppings del bowl — ¿sirve la de Primal Kitchen?</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Cúrcuma, ajo en polvo (Badia), comino, orégano entero, eneldo</span></label>
+    <label class="chk"><input type="checkbox"><span>Hierbas provenzales / finas hierbas y paprika dulce</span></label>
+    <label class="chk"><input type="checkbox"><span>Sazonador “everything bagel”, sal y pimienta negra</span></label>
+    <label class="chk"><input type="checkbox"><span>Stevia (líquida o en polvo) y canela</span></label>
+    <label class="chk"><input type="checkbox"><span>Whey protein chocolate <span class="pill gold">❓</span><small>snack de la tarde — marca/tipo por confirmar</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Pudín de vainilla proteico sin azúcar<small>opcional; el Oikos PRO cumple el mismo rol</small></span></label>
+  </div>
+
+  <div class="card">
+    <h3>🍵 Infusiones</h3>
+    <label class="chk"><input type="checkbox"><span>Infusión Sweet Dreams o Bedtime de Yogi<small>cierre de la cena, con el magnesio</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Otras infusiones sin endulzar<small>para sumar a los 3.8 L</small></span></label>
+  </div>
+
+  <div class="card">
+    <h3>💊 Suplementos</h3>
+    <label class="chk"><input type="checkbox"><span>Vitamina D3 + K2, 5000 UI (Nature's Bounty) <span class="pill gold">❓ horario</span><small>nuevo — indicación del 3/jul</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Omega Fish Oil Triple Strength (GNC o Nature's Bounty) <span class="pill gold">❓ mg</span><small>1 softgel con el desayuno</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Vitamina C efervescente <span class="pill gold">❓ mg</span><small>1 tab después del desayuno</small></span></label>
+    <label class="chk"><input type="checkbox"><span>Magnesium Bisglycinate <span class="pill gold">❓ mg</span><small>2 cápsulas después de la cena</small></span></label>
+  </div>
+
+  <div class="aviso"><strong>No comprar:</strong> panes comunes, arroz, pastas, jugos, gaseosas (incluso diet), lácteos enteros, embutidos, salsas envasadas, kétchup, mayonesa, cereal bars, snacks, dulces, comidas listas para calentar. Carne de res y mariscos fuera del plan. Palta suspendida.</div>
+</section>
+
+<!-- ══════════ HÁBITOS ══════════ -->
+<section id="habitos">
+  <h2 class="seccion">Hábitos y reglas generales <small>Las recomendaciones transversales del plan.</small></h2>
+
+  <div class="card">
+    <h3>💧 Hidratación</h3>
+    <ul>
+      <li class="agua">10 a 12 vasos de agua al día (3.8 L), incluidas infusiones sin endulzar.</li>
+      <li class="agua">1–2 vasos apenas despiertes; usa un tomatodo para llevar la cuenta.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🍳 En la cocina</h3>
+    <ul>
+      <li>Cocciones permitidas: plancha, sancochado, vapor, horno, air fryer, salteados con aceite en spray o muy poca grasa.</li>
+      <li>Huevos: 3–4 claras + 1 yema (opcional) — máximo 1 yema al día. Combínalos con verduras.</li>
+      <li>Aves y pescado: cortes magros (pechuga) y filetes; se pesan en crudo. Carne roja y mariscos suspendidos (indicación 3/jul).</li>
+      <li>No agregar sal en la mesa; cocinar moderado en sal.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🧘 En la mesa y al dormir</h3>
+    <ul>
+      <li>Comer sentado, en ambiente tranquilo, masticando despacio y sin pantallas (TV, computadora, celular) para ayudar a la señal de saciedad.</li>
+      <li>Cenar 2 horas antes de irte a dormir.</li>
+      <li>Procurar 8 horas de sueño diarias.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>🏃 Actividad física</h3>
+    <ul>
+      <li>Fijar un horario “no negociable” para el ejercicio: es parte del bienestar físico y mental y mejora la calidad del sueño.</li>
+      <li>45 a 60 minutos al día, 5 a 6 veces por semana.</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>Guía reorganizada a partir del régimen de alimentación individualizado de la Lic. Mónica Hoefken Raffo (CNP 4550) · julio 2026. Ante cualquier duda o cambio, consulta directamente con tu nutricionista.</footer>
+
+<nav aria-label="Secciones del plan">
+  <button class="tab active" data-target="dia"><span class="ico">🕐</span>Día</button>
+  <button class="tab" data-target="comidas"><span class="ico">🍽️</span>Comidas</button>
+  <button class="tab" data-target="compras"><span class="ico">🛒</span>Compras</button>
+  <button class="tab" data-target="despensa"><span class="ico">🧺</span>Despensa</button>
+  <button class="tab" data-target="evitar"><span class="ico">🚫</span>Evitar</button>
+  <button class="tab" data-target="habitos"><span class="ico">✅</span>Hábitos</button>
+</nav>
+
+<script>
+const tabs=document.querySelectorAll('.tab');
+const sections=document.querySelectorAll('main section');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.classList.remove('active'));
+  sections.forEach(s=>s.classList.remove('active'));
+  t.classList.add('active');
+  document.getElementById(t.dataset.target).classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}));
+document.getElementById('reset-compras').addEventListener('click',()=>{
+  document.querySelectorAll('#compras input[type=checkbox]').forEach(c=>c.checked=false);
+});
+</script>
+</body>
+</html>
